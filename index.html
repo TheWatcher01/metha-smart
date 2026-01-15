@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#16a34a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Metha-Smart" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#16a34a" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Application professionnelle de gestion des rations de méthanisation agricole. Simulez, optimisez et suivez vos productions de biogaz en temps réel." />
+    <meta name="keywords" content="méthanisation, biogaz, agriculture, ration, digesteur, COV, TSH, production méthane" />
+    <meta name="author" content="Metha-Smart" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Metha-Smart - Gestion de Méthanisation" />
+    <meta property="og:description" content="Optimisez vos rations de méthanisation agricole avec des indicateurs en temps réel" />
+    <meta property="og:image" content="/icons/icon-512x512.png" />
+    
+    <!-- Favicon et icônes -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Preconnect pour les performances -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <title>Metha-Smart | Gestion de Méthanisation</title>
+    
+    <!-- Styles critiques pour éviter le FOUC -->
+    <style>
+      /* Styles critiques pour le chargement initial */
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: #f3f4f6;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Loader initial pendant le chargement de React */
+      .initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #f3f4f6;
+        z-index: 9999;
+      }
+      
+      .initial-loader-spinner {
+        width: 64px;
+        height: 64px;
+        border: 4px solid #e5e7eb;
+        border-top-color: #16a34a;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      .initial-loader-text {
+        margin-top: 16px;
+        color: #374151;
+        font-size: 18px;
+        font-weight: 500;
+      }
+      
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      
+      /* Cacher le loader une fois l'app chargée */
+      .app-loaded .initial-loader {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader affiché pendant le chargement de l'application -->
+    <div class="initial-loader" id="initial-loader">
+      <div class="initial-loader-spinner"></div>
+      <div class="initial-loader-text">Chargement de Metha-Smart...</div>
+    </div>
+    
+    <!-- Racine de l'application React -->
+    <div id="root"></div>
+    
+    <!-- Script pour cacher le loader une fois l'app montée -->
+    <script>
+      // Cacher le loader une fois que l'app est chargée
+      window.addEventListener('DOMContentLoaded', () => {
+        // Petit délai pour laisser React se monter
+        setTimeout(() => {
+          const loader = document.getElementById('initial-loader');
+          if (loader) {
+            loader.style.opacity = '0';
+            loader.style.transition = 'opacity 0.3s ease-out';
+            setTimeout(() => {
+              loader.style.display = 'none';
+            }, 300);
+          }
+        }, 500);
+      });
+    </script>
+    
+    <!-- Application React -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Fallback pour navigateurs sans JavaScript -->
+    <noscript>
+      <div style="padding: 2rem; text-align: center;">
+        <h1>JavaScript requis</h1>
+        <p>Metha-Smart nécessite JavaScript pour fonctionner. Veuillez activer JavaScript dans votre navigateur.</p>
+      </div>
+    </noscript>
+  </body>
+</html>
